@@ -9,3 +9,4 @@ __pycache__/
 .env.local
 .DS_Store
 *.log
+练习区/git-练习/sandbox/

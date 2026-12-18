@@ -39,6 +39,8 @@ dev-roadmap-2026/
 ├── 02-学习日志.md              ← 每日三行：学了什么 / AI错在哪 / 我怎么发现的
 ├── 03-进度表.md                ← 勾选式进度追踪
 ├── 04-求职路线.md               ← 目标岗位 / 简历写法 / 投递节奏 / 面试题
+├── 05-Git从零.md                ← Git 零基础速成（三个区 / 8 命令 / 撤销 / 报错）
+├── 练习区/git-练习/            ← Git 沙盒：一键搭建 + 12 题 + 自动批改
 ├── 项目/
 │   ├── 01-命令行待办工具/       ← 阶段 1
 │   ├── 02-全栈应用/            ← 阶段 2
@@ -56,7 +58,8 @@ dev-roadmap-2026/
 
 ## 现在（第 0 周）该做的 7 件事
 
-- [ ] 1. 装好 Git，配置 user.name / user.email
+- [ ] 1. 读 05-Git从零.md，然后跑沙盒：`powershell -ExecutionPolicy Bypass -File 开始练习.ps1`
+- [ ] 1b. Git 配置：`git config --global user.email "你的真实邮箱"`
 - [ ] 2. 在 GitHub 建一个空仓库，命名为 `dev-roadmap-2026`
 - [ ] 4. 把本目录连上远端，完成首次 push
 - [ ] 5. 在 Trae 或 VS Code 里打开本目录（第一件事就是"认路"）
