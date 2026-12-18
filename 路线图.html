@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>零基础到前沿软件开发 · 12 个月学习路线图</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Noto+Serif+SC:wght@400;500&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0;
+  --card:#ffffff;
+  --line:#e9e3d6;
+  --line-soft:#f0ece2;
+  --ink:#14171e;
+  --ink2:#3a4256;
+  --muted:#7c7a72;
+  --primary:#2f6f5e;
+  --primary-soft:rgba(47,111,94,.09);
+  --clay:#c97b3f;
+  --clay-soft:rgba(201,123,63,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Outfit','PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+  font-size:15px;line-height:1.62;
+  padding:0 0 80px;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(420px 320px at 88% -6%, rgba(47,111,94,.07), transparent 70%),
+    radial-gradient(380px 300px at -4% 4%, rgba(201,123,63,.06), transparent 70%);
+}
+.wrap{position:relative;z-index:1;max-w-5xl;margin:0 auto;padding:0 24px}
+header.hero{padding:64px 0 40px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);margin-bottom:16px}
+h1{font-family:'DM Serif Display','Noto Serif SC','Songti SC',serif;font-weight:400;font-size:34px;line-height:1.28;letter-spacing:-.005em;margin-bottom:18px;max-width:24em}
+h1 em{font-style:normal;color:var(--primary);font-weight:500}
+.lede{font-size:16px;color:var(--ink2);max-width:62ch}
+.lede b{color:var(--ink);font-weight:600}
+.meta{margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:16px}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--primary);display:inline-block}
+
+section{padding-top:48px}
+h2{font-family:'DM Serif Display','Noto Serif SC','Songti SC',serif;font-weight:400;font-size:25px;letter-spacing:-.004em;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+h2 svg{width:20px;height:20px;color:var(--primary);flex:none}
+.sub{color:var(--muted);font-size:14px;margin-bottom:24px;max-width:66ch}
+
+/* stat row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.stat .n{font-family:'DM Serif Display','Noto Serif SC',serif;font-size:29px;line-height:1.1;color:var(--primary)}
+.stat .n.warn{color:var(--clay)}
+.stat .t{font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.45}
+.stat .s{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:8px}
+
+/* timeline */
+.timeline{list-style:none;position:relative;padding:0;margin:0}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--primary);opacity:.3}
+.tl{position:relative;padding:0 0 22px 36px}
+.tl::before{content:"";position:absolute;left:2px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--primary)}
+.tl:last-child{padding-bottom:0}
+.tl-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.tl-phase{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--primary);border:1px solid var(--primary);border-radius:20px;padding:1px 9px}
+.tl-when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+.tl h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.tl-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.tl-body h4{font-size:12px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:7px}
+.tl-body ul{list-style:none}
+.tl-body li{font-size:14px;color:var(--ink2);padding-left:14px;position:relative;margin-bottom:4px}
+.tl-body li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:1.5px;background:var(--clay)}
+.out{margin-top:10px;background:var(--clay-soft);border:1px dashed rgba(201,123,63,.45);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--ink2)}
+.out b{color:var(--clay);font-weight:600}
+
+/* stack layers */
+.layers{display:grid;gap:10px}
+.layer{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.layer-name{font-size:14px;font-weight:600}
+.layer-name small{display:block;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--primary-soft);color:var(--primary);border-radius:7px;padding:3px 9px}
+.tag.alt{background:var(--clay-soft);color:var(--clay)}
+.layer[data-lv="4"]{background:linear-gradient(90deg,rgba(47,111,94,.06),transparent 60%)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-size:12px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500;background:#fbfaf7}
+tr:last-child td{border-bottom:none}
+td b{color:var(--primary);font-weight:600}
+.pill{display:inline-block;font-size:12px;border-radius:20px;padding:1px 9px;border:1px solid var(--line);color:var(--ink2);background:#fbfaf7}
+.pill.hot{border-color:rgba(47,111,94,.4);color:var(--primary);background:var(--primary-soft)}
+
+/* gantt */
+.gantt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.04);overflow-x:auto}
+.gantt-inner{min-width:620px}
+.gantt-head{display:grid;grid-template-columns:132px repeat(6,1fr);gap:4px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);text-align:center;margin-bottom:6px}
+.gantt-head span:first-child{text-align:left}
+.g-row{display:grid;grid-template-columns:132px repeat(24,1fr);gap:4px;margin-bottom:6px;align-items:center}
+.g-label{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-cells{display:contents}
+.g-cell{height:26px;border-radius:5px}
+.g-bar{height:26px;border-radius:5px;display:flex;align-items:center;padding:0 8px;font-size:11px;font-family:'JetBrains Mono',monospace;color:#fff;white-space:nowrap;overflow:hidden}
+.p1{background:#2f6f5e}.p2{background:#3f8574}.p3{background:#c97b3f}.p4{background:#d99a63;color:#3a2410}.p5{background:#8a8f9c}
+
+/* discipline */
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px 19px;box-shadow:0 2px 8px rgba(0,0,0,.04);transition:transform .2s,box-shadow .2s}
+.rule:hover{transform:translateY(-2px);box-shadow:0 6px 18px -4px rgba(0,0,0,.09)}
+.rule-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--clay);letter-spacing:.1em}
+.rule h3{font-size:15.5px;font-weight:600;margin:6px 0 7px}
+.rule p{font-size:14px;color:var(--ink2)}
+
+/* pitfalls */
+.pit{display:grid;gap:9px}
+.pit-item{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px}
+.pit-x{width:22px;height:22px;border-radius:6px;background:rgba(201,123,63,.13);color:var(--clay);display:flex;align-items:center;justify-content:center;flex:none}
+.pit-x svg{width:13px;height:13px}
+.pit-item p{font-size:14px;color:var(--ink2)}
+.pit-item b{color:var(--ink);font-weight:600}
+
+/* checklist */
+.week1{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 16px -2px rgba(0,0,0,.06)}
+.week1 ol{list-style:none;counter-reset:w;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:14px}
+.week1 li{counter-increment:w;position:relative;padding-left:30px;font-size:14px;color:var(--ink2)}
+.week1 li::before{content:counter(w,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--primary);background:var(--primary-soft);border-radius:5px;padding:1px 6px}
+.week1 li b{color:var(--ink);font-weight:600}
+
+/* sources */
+.srcs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.src{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:13px}
+.src a{color:var(--primary);text-decoration:none;font-weight:500}
+.src a:hover{text-decoration:underline}
+.src span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+
+footer{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;font-family:'JetBrains Mono',monospace}
+
+@media (max-width:860px){
+  .stats{grid-template-columns:1fr 1fr}
+  .tl-body{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr}
+  .srcs{grid-template-columns:1fr}
+  .week1 ol{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr;gap:8px}
+  h1{font-size:28px}
+  header.hero{padding:44px 0 30px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">Roadmap · 2026 · Zero to Frontier</div>
+  <h1>零基础到前沿软件工程：<br>一条<em>12 个月</em>可执行路线</h1>
+  <p class="lede">AI 不会让你跳过基础，但它会淘汰"只会照着写"的人。这条路线的核心不是学最多的框架，而是建立两种能力：<b>把 AI 当成杠杆放大产出</b>，以及<b>有能力验证 AI 的产出</b>。</p>
+  <div class="meta">
+    <span><i class="dot"></i>2026-12</span>
+    <span>投入假设：每周 10-15 小时</span>
+    <span>主线：TypeScript + Python 双栖</span>
+    <span>产出：3 个作品 + 1 个真实 AI 产品</span>
+  </div>
+</header>
+
+<section>
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>先看清 2026 年的真实起点</h2>
+  <p class="sub">别按 2023 年的经验规划路线。以下数据决定了你应该怎么学、怎么用 AI。</p>
+  <div class="stats">
+    <div class="stat"><div class="n">66%</div><div class="t">开发者已把 AI 编程 Agent 用在日常工作中，排名第一的 AI 工具形态</div><div class="s">Stack Overflow 2026 开发者调查 · 3 万人样本</div></div>
+    <div class="stat"><div class="n">73%</div><div class="t">使用 AI 助手的人每天都用，其中三分之一每天用满 4 小时以上</div><div class="s">Stack Overflow 2026</div></div>
+    <div class="stat"><div class="n warn">48%</div><div class="t">只在"结果容易验证"时才信任 AI 输出；重要决策上仅 7% 信任</div><div class="s">Stack Overflow 2026 — 这就是"验证能力"的价值</div></div>
+    <div class="stat"><div class="n warn">16%</div><div class="t">22-25 岁人群在最易被 AI 影响的美国岗位，就业相对下降约 16%</div><div class="s">斯坦福研究 · 截至 2025-10</div></div>
+  </div>
+</section>
+
+<section>
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>主线：五个阶段，逐层叠加</h2>
+  <p class="sub">顺序不能颠倒。后面的阶段依赖前面的基础，跳过任何一层都会在第 6 个月卡死。</p>
+  <ol class="timeline">
+    <li class="tl">
+      <div class="tl-head"><span class="tl-phase">阶段 0</span><span class="tl-when">第 0 周 · 3 天</span><h3>打通"人 + AI"的工作方式</h3></div>
+      <div class="tl-body">
+        <div><h4>学什么</h4><ul><li>终端、Git / GitHub 基础（add / commit / branch / PR）</li><li>装一个终端型 Coding Agent：国内直连 Kimi Code、Trae、Qoder CN；海外 Claude Code、Codex CLI</li><li>装一个 IDE 插件（Copilot / Kimi Code 插件 / Comate）</li><li>写并运行一个 MCP Server，让 AI 能调用你自己的工具</li></ul></div>
+        <div><h4>为什么从这里开始</h4><ul><li>AI 编程工具有六种形态：CLI Agent、IDE 插件、AI 原生 IDE、Web 端、云端智能体、本地部署。先认全，再选型</li><li>2026 年工信部《"人工智能+软件"专项行动实施方案》明确推动"由人工编写向人机协同转变"</li><li>你的第一份"作品"就是让 AI 替你干一件真事</li></ul></div>
+      </div>
+      <div class="out"><b>产出：</b>一份自己的《AI 协作手册》——常用提示词模板、常用命令、踩坑记录。放在 GitHub 上，它就是你的第一份简历附件。</div>
+    </li>
+
+    <li class="tl">
+      <div class="tl-head"><span class="tl-phase">阶段 1</span><span class="tl-when">第 1-4 周</span><h3>用一门语言打穿基本功</h3></div>
+      <div class="tl-body">
+        <div><h4>学什么</h4><ul><li>只选一门：TypeScript（走 Web/全栈）或 Python（走 AI/数据）。零基础别同时学两个</li><li>变量 / 函数 / 数组与对象 / 条件循环 / 模块 / 异步 / 错误处理</li><li>调试器断点、看懂报错栈、读懂别人的报错</li><li>HTTP 请求长什么样：方法 / 状态码 / JSON / 请求头</li></ul></div>
+        <div><h4>AI 怎么用</h4><ul><li>让 AI 先讲思路再写代码（Plan 模式），确认后再让它动手</li><li>每写完一段，用自己的话复述一遍；讲不清就重写</li><li>故意让它写一个错的版本，观察两种结果的差异</li><li>建立"AI 出错是常态"的心理预期：默认它 7 成对</li></ul></div>
+      </div>
+      <div class="out"><b>产出：</b>3 个命令行小工具（待办清单、天气查询、文件批量重命名）+ 1 个能跑在浏览器里的 Web 应用。代码全在 GitHub，有 README、有 commit 历史。</div>
+    </li>
+
+    <li class="tl">
+      <div class="tl-head"><span class="tl-phase">阶段 2</span><span class="tl-when">第 5-10 周</span><h3>Web 全栈：做出一个真正上线的产品</h3></div>
+      <div class="tl-body">
+        <div><h4>学什么</h4><ul><li>2026 前端基线：React 19、Next.js 16（React Server Components 已成默认）、Vite 7、Tailwind CSS v4</li><li>后端：Node.js / Next.js API 路由、REST 设计、鉴权与会话</li><li>数据：SQL 基本语法 + PostgreSQL（或 SQLite 起步）、表设计与迁移</li><li>工程化：环境变量、测试（Vitest）、CI、Lint、部署到公网 + 域名</li></ul></div>
+        <div><h4>这一阶段决定成败</h4><ul><li>能读懂一个陌生仓库，是初级工程师最值钱的能力</li><li>部署上线的经历，是 AI 辅助写代码的人最容易漏掉、也最容易形成差距的地方</li><li>把"写测试"当成本手写的能力 —— AI 最容易糊弄过去的一步</li></ul></div>
+      </div>
+      <div class="out"><b>产出：</b>一个带注册登录、数据持久化、有后端 API、已部署到公网的全栈应用。面试时能说出架构选择的理由，这比代码量重要得多。</div>
+    </li>
+
+    <li class="tl">
+      <div class="tl-head"><span class="tl-phase">阶段 3</span><span class="tl-when">第 11-18 周</span><h3>AI 工程化：从前沿工具到岗位技能</h3></div>
+      <div class="tl-body">
+        <div><h4>学什么</h4><ul><li>调用 LLM API：流式输出、Token 与成本、上下文窗口管理</li><li>结构化输出、Prompt 设计、Few-shot、评估（Evals）</li><li>RAG：切分策略、向量库、重排序、引用溯源</li><li>工具调用 / Function Calling：让模型调用你的 API</li><li>MCP：读懂 2026-07-28 新规范（无状态核心、Extensions、Tasks、MCP Apps、鉴权加固），并自己写一个 Server</li><li>Agent 编排：主 Agent / 子 Agent / Skills 的分工与上下文隔离</li></ul></div>
+        <div><h4>市场信号</h4><ul><li>GitHub 上 110 万个公开仓库已接入 LLM SDK，TypeScript 已是 GitHub 使用最多的语言</li><li>AI Engineer 是增长最快的岗位之一；企业要的是"能把 AI 功能做出来并验证"的人，不是做 Demo 的人</li><li>候选人中最常见的加分项：Agent 编排、MCP 集成、评测与可观测性</li></ul></div>
+      </div>
+      <div class="out"><b>产出：</b>一个有人真实使用的 AI 小产品（带 RAG 或工具调用）+ 一套 30 条以上的评测用例集 + 一篇复盘"我的 Agent 错在哪、怎么修"的技术博客。</div>
+    </li>
+
+    <li class="tl">
+      <div class="tl-head"><span class="tl-phase">阶段 4</span><span class="tl-when">第 19-24 周 · 持续</span><h3>加厚壁垒，进入求职循环</h3></div>
+      <div class="tl-body">
+        <div><h4>选一条深化</h4><ul><li>企业后端：Java / Go，微服务、分布式、消息队列</li><li>云原生：Docker、Kubernetes、CI/CD、可观测性</li><li>高性能与安全：Rust / C++，系统与推理引擎方向</li><li>数据与算法：Python、SQL、统计学、PyTorch（周期更长，学历门槛更高）</li></ul></div>
+        <div><h4>通用必修</h4><ul><li>系统设计、数据库索引与查询优化、缓存策略</li><li>安全 basics：认证授权、OWASP 常见漏洞、密钥管理</li><li>开源贡献：给一个小项目提 PR、认领一个 issue，这是最诚实的能力证明</li></ul></div>
+      </div>
+      <div class="out"><b>产出：</b>实习 / 校招 / 初级岗位 offer，或一个能持续接活的独立产品与外包收入。</div>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>技术栈分层：按顺序叠，不要跳层</h2>
+  <p class="sub">每层都建立在前一层之上。跳到第 4 层而没有第 1 层，出了问题你连问 AI 的正确问题都问不出来。</p>
+  <div class="layers">
+    <div class="layer" data-lv="4">
+      <div class="layer-name">L4 AI 工程层<small>阶段 3-4 · 岗位核心</small></div>
+      <div class="tags"><span class="tag">LLM API / 流式</span><span class="tag">Prompt &amp; 结构化输出</span><span class="tag">RAG</span><span class="tag">Tool Calling</span><span class="tag">MCP Server</span><span class="tag">Agent / Sub-agent</span><span class="tag">Evals &amp; 评测</span><span class="tag">可观测性 / 成本</span></div>
+    </div>
+    <div class="layer" data-lv="3">
+      <div class="layer-name">L3 工程与 Web 层<small>阶段 2 · 岗位主体</small></div>
+      <div class="tags"><span class="tag">React 19</span><span class="tag">Next.js 16</span><span class="tag">Vite 7</span><span class="tag">Tailwind v4</span><span class="tag">Node.js</span><span class="tag">REST / 鉴权</span><span class="tag">PostgreSQL / SQL</span><span class="tag">Vitest</span><span class="tag">CI / 部署</span></div>
+    </div>
+    <div class="layer" data-lv="2">
+      <div class="layer-name">L2 语言基本功<small>阶段 1 · 地基</small></div>
+      <div class="tags"><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">数据结构</span><span class="tag">异步</span><span class="tag">调试</span><span class="tag">Git</span><span class="tag">HTTP</span></div>
+    </div>
+    <div class="layer" data-lv="1">
+      <div class="layer-name">L1 人机协作层<small>阶段 0 · 必须先有</small></div>
+      <div class="tags"><span class="tag alt">CLI Coding Agent</span><span class="tag alt">IDE 插件</span><span class="tag alt">Plan 模式</span><span class="tag alt">Diff 审阅</span><span class="tag alt">MCP 客户端</span><span class="tag alt">Prompt 模板</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 9l5 5 7-7"/></svg>六个月甘特：每阶段占位</h2>
+  <p class="sub">按每周 10-15 小时投入估算。总时长可伸缩，但阶段顺序和重叠关系不变。</p>
+  <div class="gantt">
+    <div class="gantt-inner">
+      <div class="gantt-head"><span>阶段 / 周</span><span>M1</span><span>M2</span><span>M3</span><span>M4</span><span>M5</span><span>M6</span></div>
+      <div class="g-row"><div class="g-label">阶段 0 · 协作基建</div><div class="g-bar p1" style="grid-column:2 / 3">第 0 周</div></div>
+      <div class="g-row"><div class="g-label">阶段 1 · 语言基本功</div><div class="g-bar p1" style="grid-column:2 / 6">第 1-4 周</div></div>
+      <div class="g-row"><div class="g-label">阶段 2 · Web 全栈</div><div class="g-bar p2" style="grid-column:6 / 11">第 5-10 周</div></div>
+      <div class="g-row"><div class="g-label">阶段 3 · AI 工程化</div><div class="g-bar p3" style="grid-column:11 / 19">第 11-18 周</div></div>
+      <div class="g-row"><div class="g-label">阶段 4 · 壁垒与求职</div><div class="g-bar p4" style="grid-column:19 / 25">第 19-24 周</div></div>
+      <div class="g-row"><div class="g-label">持续 · 开源与输出</div><div class="g-bar p5" style="grid-column:4 / 25">贯穿全程</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>和 AI 协作的四条纪律</h2>
+  <p class="sub">这不是可选的"技巧"，是 2026 年初级开发者的护城河。48% / 7% 这组数据说明：市场只为能验证的人付钱。</p>
+  <div class="rules">
+    <div class="rule"><div class="rule-n">RULE 01</div><h3>先写验收标准，再让 AI 写代码</h3><p>让 Agent 先出 Plan，你逐条确认再放行。需求含糊时 AI 一定给你含糊的产品——责任在提问的人。</p></div>
+    <div class="rule"><div class="rule-n">RULE 02</div><h3>每个 diff 都读，每段代码都要能解释</h3><p>解释不了的代码不进主干。三个月后你会因为看不懂它而无法修改它。评审 Diff 是你练基本功最快的方式。</p></div>
+    <div class="rule"><div class="rule-n">RULE 03</div><h3>测试自己写，代码让 AI 写</h3><p>测试是"什么叫对"的唯一书面定义。让 AI 补实现、让你自己写断言与用例，你的判断力才真正在长。</p></div>
+    <div class="rule"><div class="rule-n">RULE 04</div><h3>架构决策留给自己</h3><p>AI 擅长样板代码与重复劳动，不适合替你选技术栈、定数据模型、做取舍。这些恰恰是面试和线上事故考的东西。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>五个常见坑</h2>
+  <p class="sub">零基础的人几乎都会踩一遍，提前知道能省下半年时间。</p>
+  <div class="pit">
+    <div class="pit-item"><div class="pit-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></div><p><b>同时学五六个框架。</b>React、Vue、Svelte、Spring、Go 全开——每一门都停在 Hello World。选一条主线，学到底再横向对比。</p></div>
+    <div class="pit-item"><div class="pit-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></div><p><b>从算法刷题起步。</b>零基础的人需要先获得"我做出了一个能跑的东西"的正反馈，算法题给不了这个反馈，但一个上线的小应用能。</p></div>
+    <div class="pit-item"><div class="pit-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></div><p><b>跳过 Git、测试和部署。</b>这三样是最难被 AI 替你完成的部分，也正是初级与"AI 生成的玩具"之间的分界线。</p></div>
+    <div class="pit-item"><div class="pit-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></div><p><b>相信"AI 时代不用学基础"。</b>AI 让写代码变快，但让"判断代码对不对"变难。你的护城河恰恰是那份基本功。</p></div>
+    <div class="pit-item"><div class="pit-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></div><p><b>追热点不停换栈。</b>每换一个栈，前面的语言能力和工程思维就折旧一次。栈会变，Git / 调试 / 抽象 / 验证能力不会。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>这周就能做的 7 件事</h2>
+  <p class="sub">不要等"准备好了"再开始。第一周只做环境准备和第一次协作，不学任何框架。</p>
+  <div class="week1">
+    <ol>
+      <li><b>装好 Git</b>，建一个 GitHub 账号，把本地配置推到远端</li>
+      <li><b>装一个终端 Agent</b> + 一个 IDE 插件，两种形态都试试</li>
+      <li><b>跑通第一次 AI 协作</b>：让 Agent 改一个它没见过的仓库里的 bug</li>
+      <li><b>读一遍 MCP 规范首页</b>，用现成示例跑一个 Server</li>
+      <li><b>选语言</b>：TypeScript 或 Python，二选一，写在纸上</li>
+      <li><b>建路线图仓库</b>：README 写下 12 个月目标、每周计划、进度表</li>
+      <li><b>开一个学习日志</b>：每天写三行——今天学了什么、AI 错在哪、我怎么发现的</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>数据与政策来源</h2>
+  <p class="sub">路线中的市场判断基于以下公开信息，数字均可回溯核验。</p>
+  <div class="srcs">
+    <div class="src"><a href="https://survey.stackoverflow.co/2026/" target="_blank" rel="noopener">Stack Overflow 2026 开发者调查</a><span>66% 使用 Coding Agent / 73% 每日使用 / 48% 可验证时信任 / 7% 信任重要决策</span></div>
+    <div class="src"><a href="https://github.blog/news-insights/octoverse/" target="_blank" rel="noopener">GitHub Octoverse</a><span>近 80% 新开发者首周使用 Copilot；TypeScript 成为使用最多语言；110 万仓库接入 LLM SDK</span></div>
+    <div class="src"><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate" target="_blank" rel="noopener">MCP 2026-07-28 规范 RC</a><span>无状态协议核心、Extensions 框架、Tasks、MCP Apps、鉴权加固</span></div>
+    <div class="src"><a href="https://blog.openreplay.com/technologies-worth-watching-2026" target="_blank" rel="noopener">2026 前端技术基线</a><span>React 19 / Next.js 16 / Vite 7 / Tailwind v4 成为默认预期，RSC 已是默认</span></div>
+    <div class="src"><a href="https://www.cet.com.cn/cms/show-10558428.html" target="_blank" rel="noopener">工信部《"人工智能+软件"专项行动实施方案》</a><span>2026-09 发布：2028 年覆盖 2 万家规上软件企业、100 个智能体标杆应用；2030 年关键软件全面智能化</span></div>
+    <div class="src"><a href="https://www.ttfaacademy.com/blog/how-ai-is-changing-full-stack-development-the-2026-numbers" target="_blank" rel="noopener">2026 全栈岗位数据汇编</a><span>AI Engineer 为增长最快岗位之一；通用入门级编码岗位需求走弱</span></div>
+  </div>
+</section>
+
+<footer>零基础 → 前沿软件工程 · 学习路线图 · 生成于 2026-12 · 本页仅本地文件，不含任何外部脚本</footer>
+</div>
+</body>
+</html>
