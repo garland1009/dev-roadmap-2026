@@ -14,6 +14,7 @@ function Get-FirstLine([string]$command) {
 Write-Host ''
 Write-Host '  第一小时 · 环境自检' -ForegroundColor Cyan
 Write-Host '  =========================' -ForegroundColor Cyan
+Write-Host ('  项目根目录：' + $root) -ForegroundColor DarkGray
 
 Write-Host ''
 Write-Host '[ 1 ] 工具链' -ForegroundColor White
@@ -46,7 +47,7 @@ $inside = Get-FirstLine 'git rev-parse --is-inside-work-tree'
 if ($inside -eq 'true') {
   Write-Host '  OK   这是一个 Git 仓库' -ForegroundColor Green
   Write-Host ('       当前分支：' + (Get-FirstLine 'git branch --show-current'))
-  $count = (git log --oneline 2>$null | Measure-Object -Line).Lines
+  $count = (git log --oneline | Measure-Object -Line).Lines
   Write-Host ('       提交数量：' + $count)
   $remote = (git remote -v 2>$null | Select-Object -First 1)
   if ($remote) { Write-Host ('       远端：' + $remote) -ForegroundColor Green }
@@ -72,8 +73,9 @@ Write-Host '[ 5 ] Git 练习沙盒' -ForegroundColor White
 $sandbox = Join-Path $root '练习区\git-练习\sandbox'
 if (Test-Path $sandbox) {
   Write-Host '  OK   沙盒已创建' -ForegroundColor Green
+  Write-Host ('       位置：' + $sandbox) -ForegroundColor DarkGray
 } else {
-  Write-Host '  待做 还没建沙盒 → 开始练习.ps1' -ForegroundColor Yellow
+  Write-Host '  待做 还没建沙盒' -ForegroundColor Yellow
 }
 
 Write-Host ''
@@ -84,12 +86,14 @@ if (-not ($name -and $mail -and $mail.Contains('@'))) {
   Write-Host '      git config --global user.name "你的名字"' -ForegroundColor White
   Write-Host '      git config --global user.email "你的真实邮箱"' -ForegroundColor White
 } elseif (-not (Test-Path $sandbox)) {
-  Write-Host '    → 步骤 4：建 Git 沙盒，开始练' -ForegroundColor Yellow
-  Write-Host '      cd 练习区\git-练习' -ForegroundColor White
+  Write-Host '    → 步骤 4：建 Git 沙盒' -ForegroundColor Yellow
+  Write-Host ('      cd "' + (Join-Path $root '练习区\git-练习') + '"') -ForegroundColor White
   Write-Host '      powershell -ExecutionPolicy Bypass -File 开始练习.ps1' -ForegroundColor White
 } else {
   Write-Host '    → 步骤 4：做练习清单 12 题，批改跑到 6/6' -ForegroundColor Yellow
-  Write-Host '      cd 练习区\git-练习' -ForegroundColor White
+  Write-Host ('      cd "' + (Join-Path $root '练习区\git-练习') + '"') -ForegroundColor White
   Write-Host '      powershell -ExecutionPolicy Bypass -File 检查答案.ps1' -ForegroundColor White
 }
+Write-Host ''
+Write-Host '  提示：上面的命令是绝对路径，直接整行复制就能跑，不用管你在哪个目录。' -ForegroundColor DarkGray
 Write-Host ''
